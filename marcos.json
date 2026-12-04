@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "marcos": [
+    {
+      "id": "neon",
+      "nombre": "Neón cian y violeta",
+      "autor": "PS4 Modding",
+      "archivo": "marcos/neon.png"
+    },
+    {
+      "id": "oro",
+      "nombre": "Marco dorado",
+      "autor": "PS4 Modding",
+      "archivo": "marcos/oro.png"
+    }
+  ]
+}
