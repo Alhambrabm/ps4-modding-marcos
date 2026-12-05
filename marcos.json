@@ -12,6 +12,12 @@
       "nombre": "Marco dorado",
       "autor": "PS4 Modding",
       "archivo": "marcos/oro.png"
+    },
+    {
+      "id": "marco",
+      "nombre": "Marco",
+      "autor": "Comunidad",
+      "archivo": "marcos/marco.png"
     }
   ]
 }
