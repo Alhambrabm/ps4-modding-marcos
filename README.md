@@ -11,3 +11,6 @@ Si querés un título lindo y tu nombre como autor, agregá además una entrada 
 `{"id":"mi-marco","nombre":"Mi marco","autor":"tu nombre","archivo":"marcos/mi-marco.png"}`
 
 Máximo 80 marcos. Solo marcos propios o libres de derechos.
+
+## Avatares
+Subí PNG cuadrados (440×440 recomendado) a la carpeta `avatares/`. Mismas reglas de nombre. La app los muestra en Perfil → **Avatares online**; son fijos (no se editan).
