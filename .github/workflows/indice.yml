@@ -2,7 +2,7 @@ name: Indice
 on:
   push:
     branches: [main]
-    paths: ['marcos/**', 'avatares/**']
+    paths: ['marcos/**', 'avatares/**', 'portadas/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,12 +11,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Miniaturas (WebP chico, para que la app cargue rapido con internet lento)
+        run: |
+          pip install pillow
+          python3 - <<'PY'
+          import os
+          from PIL import Image
+          for d in ('marcos', 'avatares', 'portadas'):
+              if not os.path.isdir(d):
+                  continue
+              out = os.path.join('mini', d)
+              os.makedirs(out, exist_ok=True)
+              src = {f for f in os.listdir(d) if f.lower().endswith('.png')}
+              want = set()
+              for f in src:
+                  name = f[:-4] + '.webp'
+                  want.add(name)
+                  dst = os.path.join(out, name)
+                  if os.path.exists(dst):
+                      continue
+                  try:
+                      im = Image.open(os.path.join(d, f))
+                      im.load()
+                      im = im.convert('RGBA')
+                      im.thumbnail((192, 192), Image.LANCZOS)
+                      im.save(dst, 'WEBP', quality=80, method=4)
+                  except Exception as e:
+                      print('salto', f, e)
+              for f in os.listdir(out):
+                  if f not in want:
+                      os.remove(os.path.join(out, f))
+          PY
       - name: Generar indice.json
         run: |
           python3 - <<'PY'
           import json, os
           out = {}
-          for d in ('marcos', 'avatares'):
+          for d in ('marcos', 'avatares', 'portadas'):
               out[d] = sorted(f for f in os.listdir(d) if f.lower().endswith('.png')) if os.path.isdir(d) else []
           with open('indice.json', 'w', encoding='utf-8') as f:
               json.dump(out, f, ensure_ascii=False)
@@ -25,5 +56,5 @@ jobs:
         run: |
           git config user.name "indice"
           git config user.email "actions@users.noreply.github.com"
-          git add indice.json
-          git diff --cached --quiet || (git commit -m "Actualizar indice" && git push)
+          git add indice.json mini
+          git diff --cached --quiet || (git commit -m "Actualizar indice y miniaturas" && git push)

@@ -14,3 +14,9 @@ Máximo 80 marcos. Solo marcos propios o libres de derechos.
 
 ## Avatares
 Subí PNG cuadrados (440×440 recomendado) a la carpeta `avatares/`. Mismas reglas de nombre. La app los muestra en Perfil → **Avatares online**; son fijos (no se editan).
+
+## Portadas
+Subí PNG cuadrados de **512×512 px** a la carpeta `portadas/` (mismas reglas de nombre). La app los muestra en la pestaña Manual → **Portadas online**; al tocar una se puede poner en un juego, editar, usar de fondo o avatar, o agregar a un Pack. Solo portadas propias o libres de derechos.
+
+## Miniaturas
+La carpeta `mini/` la crea sola una Action (no la edites): tiene una versión chica en WebP de cada imagen para que la app cargue rápido aunque la conexión sea lenta.
